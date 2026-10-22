@@ -4,7 +4,7 @@ import { useRef } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import SmoothScroll from "@/components/home/SmoothScroll";
-import VideoBackground from "@/components/home/VideoBackground";
+import HeroField from "@/components/home/HeroField";
 import Verticals from "@/components/home/Verticals";
 
 const INK = "#16161A";
@@ -199,7 +199,7 @@ export default function HomePage() {
               overflow: "hidden",
             }}
           >
-            <VideoBackground progress={scrollYProgress} />
+            <HeroField progress={scrollYProgress} />
             {BEATS.map((b) => (
               <Beat
                 key={b.label}
@@ -215,110 +215,9 @@ export default function HomePage() {
           </div>
         </div>
 
+        <div id="what-we-run" />
         <Verticals />
-        <Closing />
       </main>
     </SmoothScroll>
-  );
-}
-
-function Closing() {
-  const WHITE = "#FFFFFF";
-  const WHITE_MUTED = "rgba(255,255,255,0.55)";
-  const WHITE_FAINT = "rgba(255,255,255,0.38)";
-  return (
-    <section
-      style={{
-        background: "#0A0A0C",
-        minHeight: "100svh",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: "0 8vw",
-        textAlign: "center",
-        gap: 0,
-      }}
-    >
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.5 }}
-        transition={{ duration: 0.8, ease: (t: number) => 1 - Math.pow(1 - t, 3) }}
-        style={{ display: "flex", flexDirection: "column", alignItems: "center" }}
-      >
-        <span
-          style={{
-            fontFamily: display,
-            fontWeight: 300,
-            fontStyle: "italic",
-            fontSize: "clamp(64px, 14vw, 180px)",
-            letterSpacing: "-0.04em",
-            color: WHITE,
-            lineHeight: 1,
-            marginBottom: 96,
-          }}
-        >
-          SSAFF
-        </span>
-
-        <div
-          style={{
-            marginTop: 32,
-            display: "flex",
-            flexWrap: "wrap",
-            justifyContent: "center",
-            gap: 24,
-            fontFamily: ui,
-            fontSize: 11,
-            fontWeight: 600,
-            letterSpacing: "0.18em",
-            textTransform: "uppercase",
-            color: WHITE_MUTED,
-          }}
-        >
-          <Link href="/about" style={{ color: WHITE_MUTED, textDecoration: "none" }}>
-            About
-          </Link>
-          <Link href="/partners" style={{ color: WHITE_MUTED, textDecoration: "none" }}>
-            Partners
-          </Link>
-          <Link href="/contact" style={{ color: WHITE_MUTED, textDecoration: "none" }}>
-            Contact
-          </Link>
-          <Link href="/privacy" style={{ color: WHITE_MUTED, textDecoration: "none" }}>
-            Privacy
-          </Link>
-          <Link href="/terms" style={{ color: WHITE_MUTED, textDecoration: "none" }}>
-            Terms
-          </Link>
-        </div>
-
-        <span
-          style={{
-            fontFamily: ui,
-            fontSize: 10,
-            letterSpacing: "0.14em",
-            textTransform: "uppercase",
-            color: WHITE_FAINT,
-            marginTop: 24,
-          }}
-        >
-          media company · © 2026 SSAFF LLC
-        </span>
-        <span
-          style={{
-            fontFamily: ui,
-            fontSize: 10,
-            letterSpacing: "0.14em",
-            textTransform: "none",
-            color: WHITE_FAINT,
-            marginTop: 6,
-          }}
-        >
-          407 Lincoln Rd Suite 6H PMB 1834, Miami Beach, FL 33139
-        </span>
-      </motion.div>
-    </section>
   );
 }
