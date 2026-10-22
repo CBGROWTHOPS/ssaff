@@ -30,6 +30,29 @@ const COLS = [
   },
 ];
 
+const SOCIALS = [
+  {
+    href: "https://www.facebook.com/ssaff",
+    label: "Facebook",
+    path: "M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9z",
+  },
+  {
+    href: "https://www.instagram.com/ssaff.co/",
+    label: "Instagram",
+    path: "M12 7.4a4.6 4.6 0 100 9.2 4.6 4.6 0 000-9.2zm0 7.6a3 3 0 110-6 3 3 0 010 6zm4.8-8.9a1.1 1.1 0 100 2.2 1.1 1.1 0 000-2.2zM12 3.6c-2.3 0-2.6 0-3.5.1-3.1.1-4.6 1.6-4.7 4.7-.1.9-.1 1.2-.1 3.6s0 2.6.1 3.5c.1 3.1 1.6 4.6 4.7 4.7.9.1 1.2.1 3.5.1s2.6 0 3.5-.1c3.1-.1 4.6-1.6 4.7-4.7.1-.9.1-1.2.1-3.5s0-2.7-.1-3.6c-.1-3.1-1.6-4.6-4.7-4.7-.9-.1-1.2-.1-3.5-.1zm0 1.5c2.2 0 2.5 0 3.4.1 2.2.1 3.2 1.1 3.3 3.3.1.9.1 1.1.1 3.4s0 2.5-.1 3.4c-.1 2.2-1.1 3.2-3.3 3.3-.9.1-1.1.1-3.4.1s-2.5 0-3.4-.1c-2.2-.1-3.2-1.1-3.3-3.3-.1-.9-.1-1.1-.1-3.4s0-2.5.1-3.4c.1-2.2 1.1-3.2 3.3-3.3.9-.1 1.2-.1 3.4-.1z",
+  },
+  {
+    href: "https://www.linkedin.com/company/ssaff",
+    label: "LinkedIn",
+    path: "M6.9 8.8H3.8V20h3.1V8.8zM5.4 3.5a1.8 1.8 0 100 3.6 1.8 1.8 0 000-3.6zM20.2 13.6c0-3-.6-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8h-.1V8.8H9.9V20H13v-5.5c0-1.5.3-2.9 2.1-2.9 1.8 0 1.8 1.7 1.8 3V20h3.1v-6.4z",
+  },
+  {
+    href: "https://x.com/ssaff",
+    label: "X",
+    path: "M17.3 3.5h2.9l-6.4 7.3 7.5 9.9h-5.9l-4.6-6-5.3 6H2.6l6.8-7.8-7.2-9.4h6l4.2 5.5 4.9-5.5zm-1 15.5h1.6L7.7 5.1H6l10.3 13.9z",
+  },
+];
+
 const colTitle = {
   fontFamily: ui,
   fontSize: 11,
@@ -127,6 +150,22 @@ export default function SiteFooter() {
               commerce and the creator economy.
             </p>
             <p style={{ margin: 0, fontFamily: ui, fontSize: 13, color: FAINT }}>Miami Beach, Florida</p>
+            <div style={{ display: "flex", gap: 10, marginTop: 4 }}>
+              {SOCIALS.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`SSAFF on ${s.label}`}
+                  className="ssaff-social"
+                >
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                    <path d={s.path} />
+                  </svg>
+                </a>
+              ))}
+            </div>
           </div>
           {COLS.map((c) => (
             <div key={c.title} style={{ minWidth: 0 }}>
@@ -186,6 +225,15 @@ export default function SiteFooter() {
           </span>
         </div>
       </div>
+      <style>{`
+        .ssaff-social {
+          width: 40px; height: 40px; border-radius: 999px;
+          display: inline-flex; align-items: center; justify-content: center;
+          color: rgba(255,255,255,0.72); border: 1px solid rgba(255,255,255,0.16);
+          transition: color 200ms ease, border-color 200ms ease, background 200ms ease;
+        }
+        .ssaff-social:hover { color: #08080A; background: ${CORAL}; border-color: ${CORAL}; }
+      `}</style>
     </footer>
   );
 }

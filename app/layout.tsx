@@ -65,6 +65,8 @@ const orgJsonLd = {
   sameAs: [
     "https://www.facebook.com/ssaff",
     "https://www.linkedin.com/company/ssaff",
+    "https://www.instagram.com/ssaff.co/",
+    "https://x.com/ssaff",
   ],
 };
 
