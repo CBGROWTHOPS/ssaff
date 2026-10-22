@@ -189,7 +189,7 @@ export default function Verticals() {
                 display: "flex",
                 flexDirection: "column",
                 gap: 18,
-                minHeight: 300,
+                minHeight: 240,
                 overflow: "hidden",
               }}
             >
@@ -213,7 +213,7 @@ export default function Verticals() {
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                 <span style={{ width: 10, height: 10, borderRadius: 999, background: CORAL, boxShadow: `0 0 18px ${CORAL}` }} />
                 <span style={{ fontFamily: ui, fontSize: 11, fontWeight: 600, letterSpacing: "0.24em", color: FAINT }}>
-                  {String(i + 1).padStart(2, "0")} · {v.brands.length} {v.brands.length === 1 ? "BRAND" : "BRANDS"}
+                  {String(i + 1).padStart(2, "0")}
                 </span>
               </div>
               <h3
@@ -229,25 +229,6 @@ export default function Verticals() {
                 {v.name}
               </h3>
               <p style={{ margin: 0, fontFamily: ui, fontSize: 15, lineHeight: 1.6, color: MUTED, maxWidth: 440 }}>{v.line}</p>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: "auto" }}>
-                {v.brands.map((b) => (
-                  <span
-                    key={b}
-                    style={{
-                      fontFamily: ui,
-                      fontSize: 12,
-                      fontWeight: 500,
-                      padding: "6px 12px",
-                      borderRadius: 999,
-                      border: "1px solid rgba(255,255,255,0.12)",
-                      color: "rgba(255,255,255,0.78)",
-                      background: "rgba(255,255,255,0.03)",
-                    }}
-                  >
-                    {b}
-                  </span>
-                ))}
-              </div>
             </motion.article>
           ))}
         </div>

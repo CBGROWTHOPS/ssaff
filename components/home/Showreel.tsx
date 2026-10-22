@@ -107,8 +107,7 @@ function VerticalCard({ index }: { index: number }) {
             letterSpacing: "0.04em",
           }}
         >
-          {v.brands.slice(0, 5).join("  ·  ")}
-          {v.brands.length > 5 ? `  ·  +${v.brands.length - 5}` : ""}
+          {v.tagline}
         </div>
       </div>
     </AbsoluteFill>
@@ -145,8 +144,8 @@ function Outro() {
             color: "rgba(255,255,255,0.8)",
           }}
         >
-          <span style={{ color: CORAL, fontWeight: 600 }}>{count}</span> brands ·{" "}
-          <span style={{ color: CORAL, fontWeight: 600 }}>{VERTICALS.length}</span> verticals · one operator
+          <span style={{ color: CORAL, fontWeight: 600 }}>{count}</span> brands across{" "}
+          <span style={{ color: CORAL, fontWeight: 600 }}>{VERTICALS.length}</span> verticals
         </div>
       </div>
     </AbsoluteFill>
