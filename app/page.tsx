@@ -5,12 +5,13 @@ import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import SmoothScroll from "@/components/home/SmoothScroll";
 import VideoBackground from "@/components/home/VideoBackground";
+import Verticals from "@/components/home/Verticals";
 
 const INK = "#16161A";
 const MUTED = "rgba(22,22,26,0.42)";
 const FAINT = "rgba(22,22,26,0.30)";
 const CORAL = "#F0594B";
-const BG = "#FAFAF7";
+const BG = "#08080A";
 const ON_VIDEO_INK = "#FFFFFF";
 const ON_VIDEO_MUTED = "rgba(255,255,255,0.68)";
 const display = "var(--font-space-grotesk), sans-serif";
@@ -214,6 +215,7 @@ export default function HomePage() {
           </div>
         </div>
 
+        <Verticals />
         <Closing />
       </main>
     </SmoothScroll>
